@@ -1,0 +1,3 @@
+tersemcp.com {
+    reverse_proxy tersemcp:8082
+}
