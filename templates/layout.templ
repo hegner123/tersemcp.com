@@ -1,0 +1,46 @@
+package templates
+
+type NavCategory struct {
+	Name string
+	ID   string
+}
+
+templ Layout(title string, nav []NavCategory) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>{ title } | terse-mcp</title>
+			<link rel="stylesheet" href="/static/style.css"/>
+		</head>
+		<body>
+			<header>
+				<nav>
+					<a href="/" class="logo">terse-mcp</a>
+					<span class="tagline">Purpose-built MCP tools that respect your context window.</span>
+					<div class="nav-dropdown">
+						<details>
+							<summary>Categories</summary>
+							<div class="dropdown-menu">
+								for _, cat := range nav {
+									<a href={ templ.SafeURL("/#" + cat.ID) }>{ cat.Name }</a>
+								}
+							</div>
+						</details>
+					</div>
+				</nav>
+			</header>
+			<main>
+				{ children... }
+			</main>
+			<footer>
+				<p>
+					<a href="https://github.com/hegner123/terse-mcp">GitHub</a>
+					&middot; MIT License
+					&middot; macOS &amp; Linux
+				</p>
+			</footer>
+		</body>
+	</html>
+}

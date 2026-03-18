@@ -1,0 +1,58 @@
+package templates
+
+type HomeTool struct {
+	Slug    string
+	Name    string
+	Tagline string
+}
+
+type HomeCategory struct {
+	Name  string
+	ID    string
+	Tools []HomeTool
+}
+
+templ Home(categories []HomeCategory, nav []NavCategory) {
+	@Layout("Home", nav) {
+		<section class="hero">
+			<h1>terse-mcp</h1>
+			<p class="hero-sub">
+				Token-efficient <a href="https://modelcontextprotocol.io/">MCP</a> tools for AI-augmented development.
+				Every tool runs as both an MCP server and a standalone CLI.
+			</p>
+			<div class="philosophy">
+				<div class="phil-item">
+					<strong>Token-efficient</strong>
+					<span>Minimal output without sacrificing information</span>
+				</div>
+				<div class="phil-item">
+					<strong>MCP-first</strong>
+					<span>Native Model Context Protocol implementations</span>
+				</div>
+				<div class="phil-item">
+					<strong>Domain-specific</strong>
+					<span>Purpose-built for specific workflows</span>
+				</div>
+				<div class="phil-item">
+					<strong>Pragmatic</strong>
+					<span>Mostly Go-based. Token savings is the value proposition</span>
+				</div>
+			</div>
+		</section>
+		<section class="tools-grid">
+			for _, cat := range categories {
+				<div class="category" id={ cat.ID }>
+					<h2>{ cat.Name }</h2>
+					<div class="tool-cards">
+						for _, tool := range cat.Tools {
+							<a href={ templ.SafeURL("/" + tool.Slug) } class="tool-card">
+								<h3>{ tool.Name }</h3>
+								<p>{ tool.Tagline }</p>
+							</a>
+						}
+					</div>
+				</div>
+			}
+		</section>
+	}
+}

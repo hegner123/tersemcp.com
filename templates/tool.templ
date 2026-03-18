@@ -1,0 +1,94 @@
+package templates
+
+type ToolPage struct {
+	Slug        string
+	Name        string
+	Tagline     string
+	Description string
+	Language    string
+	Category    string
+	GitHubURL   string
+	Features    []string
+	Examples    []ToolExample
+	Stats       []ToolStat
+	InstallCmd  string
+}
+
+type ToolExample struct {
+	Title       string
+	Problem     string
+	ProblemLang string
+	Command     string
+	Output      string
+	OutputLang  string
+}
+
+type ToolStat struct {
+	Label string
+	Value string
+}
+
+templ ToolDetail(t ToolPage, nav []NavCategory) {
+	@Layout(t.Name, nav) {
+		<article class="tool-detail">
+			<div class="tool-header">
+				<div>
+					<h1>{ t.Name }</h1>
+					<p class="tool-tagline">{ t.Tagline }</p>
+				</div>
+				<div class="tool-meta">
+					<span class="badge">{ t.Language }</span>
+					<span class="badge">{ t.Category }</span>
+					<a href={ templ.SafeURL(t.GitHubURL) } class="badge badge-link">GitHub</a>
+				</div>
+			</div>
+			<p class="tool-desc">{ t.Description }</p>
+			<section class="features">
+				<h2>Features</h2>
+				<ul>
+					for _, f := range t.Features {
+						<li>{ f }</li>
+					}
+				</ul>
+			</section>
+			<section class="install">
+				<h2>Install</h2>
+				<pre><code>{ t.InstallCmd }</code></pre>
+			</section>
+			for _, ex := range t.Examples {
+				<section class="example">
+					<h2>{ ex.Title }</h2>
+					<pre><code class={ "lang-" + ex.ProblemLang }>{ ex.Problem }</code></pre>
+					<h3>Solution</h3>
+					<pre class="command"><code>$ { ex.Command }</code></pre>
+					<h3>Output</h3>
+					<pre><code class={ "lang-" + ex.OutputLang }>{ ex.Output }</code></pre>
+				</section>
+			}
+			if len(t.Stats) > 0 {
+				<section class="comparison">
+					<h2>Comparison</h2>
+					<table>
+						<thead>
+							<tr>
+								<th>Metric</th>
+								<th>Value</th>
+							</tr>
+						</thead>
+						<tbody>
+							for _, s := range t.Stats {
+								<tr>
+									<td>{ s.Label }</td>
+									<td><strong>{ s.Value }</strong></td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</section>
+			}
+			<nav class="tool-nav">
+				<a href="/">&larr; All Tools</a>
+			</nav>
+		</article>
+	}
+}
